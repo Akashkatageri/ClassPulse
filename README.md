@@ -34,8 +34,7 @@ of at least 25%. Use **Projector view** to hide queue counts and raw note phrasi
 
 Bookmarks stay on the student device until the student chooses to send a detail. Room state stays in server memory.
 After the teacher ends a lecture, bookmark and exit-ticket feedback is accepted for two hours, including after the teacher logs out.
-Restarting the server clears all rooms. The local doubt classifier is enabled by default. Setting the optional Gemini API environment
-variable enables remote classification of note text and relevant topic names. Omit it to keep classification on the server.
+Restarting the server clears all rooms. The local doubt classifier is enabled by default.
 
 ## Deploy
 
