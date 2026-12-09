@@ -36,6 +36,7 @@ export function ExitTicket({ code }) {
           }
           return result.ok;
         }} />}
+      <a className="button primary" href="/">Done</a>
       {(notice || error) && <p className="notice" role="status">{notice || error}</p>}
     </section> : <Pulse exit submit={vote} busy={busy || !online} notice={notice || error} />}
   </main>;

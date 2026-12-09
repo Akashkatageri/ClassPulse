@@ -59,6 +59,11 @@ export function teacherPass(code) {
   return read(key, '', true);
 }
 
+// Clear the teacher grant for this browser session without changing the students' room.
+export function clearTeacherPass(code) {
+  save('classpulse.host.' + code, '', true);
+}
+
 /**
  * Use quarter-second updates to keep countdowns responsive around a second boundary.
  * A clock tick does not make a network request.

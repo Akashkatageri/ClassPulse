@@ -30,7 +30,7 @@ export function createStore({ clock = Date.now, random = randomInt, classify = m
       clicked: new Set(), clusters: [], exitVoters: new Set(), timeline: [], checkpoints: [],
       peak: { time: createdAt, score: 0 }, jitterMode: 'live', doubtsUntil: 0,
       checkpointCount: 0, spamBlockedCount: 0, prerequisiteCount: 0,
-      simulated: false, simulating: false, processingDoubts: false, classifierStatus: '',
+      processingDoubts: false, classifierStatus: '',
     };
     rooms.set(code, room);
     return ok({ room });

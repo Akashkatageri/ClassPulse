@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Copy } from 'lucide-react';
+import { Copy, LogOut } from 'lucide-react';
 import { Modal } from './Primitives.jsx';
 import { Diagnostics } from './Feedback.jsx';
 import { timeLabel } from '../browser.js';
@@ -28,7 +28,7 @@ function markdown(topic, summary) {
   ].join('\n');
 }
 
-export function Report({ topic, summary, onClose }) {
+export function Report({ topic, summary, onClose, onLogOut }) {
   const [copyState, setCopyState] = useState('');
   const content = markdown(topic, summary);
   async function copy() {
@@ -59,7 +59,10 @@ export function Report({ topic, summary, onClose }) {
       {item.notes.filter(note => note.source === 'bookmark').map((note, index) => <li key={index}>
         {note.text} {note.timestampRef && <small>· {note.timestampRef}</small>}</li>)}
     </ul></section>)}
-    <button className="button primary" onClick={copy}><Copy size={17} /> Copy Markdown Report</button>
+    <div className="button-row">
+      <button className="button primary" onClick={copy}><Copy size={17} /> Copy Markdown Report</button>
+      <button className="button secondary" onClick={onLogOut}><LogOut size={17} /> Log out</button>
+    </div>
     {copyState && <p role="status">{copyState}</p>}
     {copyState.startsWith('Clipboard') && <textarea aria-label="Markdown report" value={content} readOnly rows={8} />}
   </Modal>;

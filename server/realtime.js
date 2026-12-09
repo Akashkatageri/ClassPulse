@@ -3,7 +3,6 @@ import { Server } from 'socket.io';
 import { intervals, isCode, isId } from '../shared/rules.js';
 import { fail, ok } from './roomStore.js';
 import { hostState, studentState } from './metrics.js';
-import { simulate } from './simulator.js';
 
 const hostGroup = code => 'host-' + code;
 const studentGroup = code => 'student-' + code;
@@ -181,11 +180,6 @@ export function attachRealtime(http, store, { publicOrigin, tickMs = intervals.t
       if (!cluster) return fail('Doubt card not found.');
       cluster.resolved = true;
       return ok();
-    });
-    hostAction('host:simulate_class', room => {
-      const result = simulate(store, room, (event, data) => broadcast(room, event, data));
-      if (result.ok) publicControls(room);
-      return result;
     });
     hostAction('host:end_lecture', room => {
       const result = store.end(room);

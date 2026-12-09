@@ -115,17 +115,9 @@
   .dashboard-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 450px) {
+  .topbar { flex-wrap: wrap; }
+  .head-right { flex-wrap: wrap; }
   .lecture-stats > div { min-width: 83px; padding-inline: 7px; }
   .head-right > .status { display: none; }
   .cause-grid { grid-template-columns: 1fr; }
-}
-/* Print only the public poster, without controls, teacher links, or dashboard content. */
-@media print {
-  body > #root > :not(dialog.printable), dialog.printable > :not(.poster) { display: none !important; }
-  dialog.printable {
-    display: block; position: static; inset: auto; width: 100%; max-height: none;
-    border: 0; padding: 20px; color: #000; background: #fff; overflow: visible;
-  }
-  dialog.printable::backdrop { display: none; }
-  .poster { font-size: 19pt; }
 }

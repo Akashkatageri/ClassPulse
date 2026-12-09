@@ -77,7 +77,7 @@ export function hostState(room, now) {
     closesAt: room.closesAt, doubtsUntil: room.doubtsUntil, jitterMode: room.jitterMode,
     pulse: room.pulse && { id: room.pulse.id, endsAt: room.pulse.endsAt },
     timeline: room.timeline, checkpoints: room.checkpoints, clusters: publicClusters(room),
-    simulated: room.simulated, spamBlockedCount: room.spamBlockedCount, clickedCount: room.clicked.size,
+    spamBlockedCount: room.spamBlockedCount, clickedCount: room.clicked.size,
     classifierStatus: room.classifierStatus, summary: room.endedAt !== null ? report(room) : null,
     ...measure(room, now),
   };

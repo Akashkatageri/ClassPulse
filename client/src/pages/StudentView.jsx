@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Bookmark, CircleHelp, Moon, Turtle } from 'lucide-react';
+import { Bookmark, CircleHelp, DoorOpen, Moon, Turtle } from 'lucide-react';
 import { read, save, secondsLeft, studentId, timeLabel, useClock, uuid, vibrate } from '../browser.js';
 import { Brand, Loading, Modal, NoteForm, Status } from '../components/Primitives.jsx';
 import { Pulse } from '../components/Pulse.jsx';
@@ -137,10 +137,13 @@ export function StudentView({ code }) {
   return <main className={'mobile-page student-view ' + (stealth ? 'stealth' : '')}>
     <header className="mobile-head">
       <Brand />
-      <button className="icon-button" aria-label="Stealth Dark Mode" aria-pressed={stealth} onClick={() => {
-        save('classpulse.stealth', !stealth);
-        setStealth(!stealth);
-      }}><Moon size={20} /></button>
+      <div className="button-row">
+        <button className="icon-button" aria-label="Stealth Dark Mode" aria-pressed={stealth} onClick={() => {
+          save('classpulse.stealth', !stealth);
+          setStealth(!stealth);
+        }}><Moon size={20} /></button>
+        <a className="button secondary" href={'/exit/' + code} title="Open the exit ticket"><DoorOpen size={17} /> Exit</a>
+      </div>
     </header>
     {showPulse ? <Pulse key={state.pulse.id} seconds={pulseLeft} submit={vote} busy={locked} notice={notice || error} /> : <>
       <div className="student-topic">
@@ -169,8 +172,7 @@ export function StudentView({ code }) {
         </div>
       </div> : <div className="student-closed">
         <p>{state.ended ? 'The lecture ended. You can still send details from your bookmarks.'
-          : 'This lecture uses an exit ticket.'}</p>
-        <a className="button primary" href={'/exit/' + code}>Open exit ticket</a>
+          : 'This lecture uses an exit ticket. Tap Exit to leave feedback.'}</p>
         {(notice || error) && <p role="status">{notice || error}</p>}
       </div>}
       {quick && <Modal title="I’m Lost · Bookmark saved" onClose={() => signal('lost')}>
