@@ -48,7 +48,7 @@ docker run --rm -p 3000:3000 classpulse
 
 ## Submission links
 
-- [Demo video](https://github.com/Akashkatageri/ClassPulse/blob/main/demo/ClassPulse-Updated-Detailed-Walkthrough.mp4)
+- [Demo video](https://youtu.be/0WL5VlJO-OQ)
 - [Live project](https://classpulse-fp5t.onrender.com/)
 - [LinkedIn post](https://www.linkedin.com/posts/niranjan-v-b52532396_openinnovation-edtech-hackathon-ugcPost-7536368507811397632-gRzq/)
 
