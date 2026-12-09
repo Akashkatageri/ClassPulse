@@ -40,7 +40,7 @@ docker run --rm -p 3000:3000 classpulse
 
 ## Submission links
 
-- Demo video — add the public walkthrough URL after hosting the video.
+- Demo video — [ClassPulse teacher walkthrough (5:13)](https://github.com/Akashkatageri/ClassPulse/blob/main/demo/ClassPulse-Detailed-Walkthrough.mp4)
 - Live project — add the HTTPS deployment URL after publication.
 - LinkedIn post — add the post URL after publishing and tagging COPG Global and Zero Day Arena.
 
