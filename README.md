@@ -44,4 +44,6 @@ docker run --rm -p 3000:3000 classpulse
 - Live project — add the HTTPS deployment URL after publication.
 - LinkedIn post — add the post URL after publishing and tagging COPG Global and Zero Day Arena.
 
-The source archive includes the lockfile, automated tests, Dockerfile, and GitHub Actions workflow. Keep installed dependencies, compiled files, and secret configuration out of the submission.
+[Download the strict submission ZIP](https://raw.githubusercontent.com/Akashkatageri/ClassPulse/main/submission/ClassPulse-Strict-Submission.zip)
+
+The ZIP uses exact dependency versions and includes the tests, Dockerfile, and GitHub Actions workflow. All text files are under 300 lines and all lines are under 140 characters.
