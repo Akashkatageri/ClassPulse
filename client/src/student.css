@@ -1,0 +1,88 @@
+.mobile-page {
+  min-height: 100svh;
+  width: min(100%, 570px);
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mobile-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.student-view { height: 100dvh; overflow: clip; }
+.student-topic { display: grid; gap: 7px; align-items: start; justify-items: start; }
+.student-topic h1 {
+  font-size: clamp(1.35rem, 4.5vw, 2.25rem);
+  letter-spacing: -.04em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.student-core { display: flex; flex-direction: column; gap: 7px; min-height: 0; flex: 1; }
+.student-core .note-form { gap: 5px; }
+.student-core .note-form > button { min-height: 38px; }
+.student-core .note-form > span { font-size: .8rem; }
+.student-status { color: var(--muted); line-height: 1.25; }
+.signal-buttons { margin-top: auto; display: grid; gap: 8px; grid-template-rows: auto minmax(80px, 1fr); min-height: 135px; }
+.slow-button { color: #ffcf8a; background: #352719; border-color: #845428; min-height: 47px; }
+.lost-button { color: white; background: #9e284d; border-color: #da5074; font-size: 1.4rem; min-height: 80px; }
+.student-closed { display: grid; align-content: center; gap: 10px; flex: 1; }
+.student-closed p { color: var(--muted); }
+
+/* Stealth mode keeps the entire viewport black, including areas outside the student card. */
+body:has(.stealth) { background: #000; }
+.stealth {
+  background: #000;
+  color: #939ca7;
+  --muted: #87919e;
+  --panel: #000;
+  --border: #334155;
+}
+.stealth .brand, .stealth .brand-icon, .stealth .status, .stealth .button, .stealth .icon-button,
+.stealth .modal, .stealth input {
+  background: #000;
+  color: #9cabb9;
+  border-color: #334155;
+}
+.stealth .signal-buttons { flex: 1; max-height: 65dvh; grid-template-rows: 48px minmax(80px, 1fr); }
+.stealth .lost-button { color: #a998a1; }
+.stealth .eyebrow { color: #a0ada8; }
+
+.pulse-card { display: grid; align-items: center; padding: clamp(13px, 4vw, 26px); }
+.pulse-overlay { flex: 1; }
+.pulse-inner { display: grid; gap: 11px; }
+.pulse-inner h1 { font-size: clamp(1.4rem, 5vw, 2.25rem); letter-spacing: -.035em; }
+.pulse-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pulse-choices > button { min-height: 74px; line-height: 1.2; overflow-wrap: anywhere; }
+.pulse-choices.tags > button { min-height: 61px; }
+.following-choice { background: #195346; border-color: #419984; color: #bbf9e7; }
+.lost-choice { background: #663149; border-color: #a5526c; color: #ffe3eb; }
+.skip { margin-top: 10px; }
+.bookmark-drawer { align-self: end; margin-bottom: 0; border-radius: 17px 17px 0 0; }
+.bookmark-list { display: grid; gap: 10px; }
+.bookmark-list article { padding: 10px; border-radius: 9px; background: var(--panel); border: 1px solid var(--border); }
+.bookmark-list article p { margin: 4px 0 7px; }
+.bookmark-list h3 { margin: 0; }
+
+/* Large numeric readout remains legible at an angle on a podium. */
+body:has(.pocket) { background: #000; }
+.pocket { background: #000; }
+.pocket-score { flex: 1; display: grid; justify-items: center; align-content: center; gap: 8px; }
+.pocket-score > strong { font-size: clamp(4rem, 21vw, 7rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.pocket-score span { font-size: 1.06rem; }
+.mobile-actions { display: grid; gap: 8px; }
+.mobile-actions .button { min-height: 51px; }
+.exit-topic { color: var(--muted); overflow-wrap: anywhere; }
+.exit-view > .pulse-card { flex: 1; }
+.exit-complete { display: grid; gap: 13px; padding: 18px; }
+
+@media (max-height: 600px) {
+  .student-view { gap: 5px; padding-block: 5px; }
+  .student-view .mobile-head .brand-icon { width: 30px; height: 30px; }
+  .student-view .mobile-head .icon-button { min-height: 36px; }
+  .student-view .student-topic { gap: 4px; }
+  .student-view .student-topic .button { min-height: 35px; }
+  .student-view .student-core .note-form { font-size: .875rem; }
+  .student-view .student-core .note-form input { padding-block: 6px; }
+  .student-view .student-core .note-form > button { min-height: 31px; padding-block: 4px; }
+}
