@@ -50,7 +50,7 @@ docker run --rm -p 3000:3000 classpulse
 
 - [Demo video](https://github.com/Akashkatageri/ClassPulse/blob/main/demo/ClassPulse-Updated-Detailed-Walkthrough.mp4)
 - [Live project](https://classpulse-fp5t.onrender.com/)
-- LinkedIn post — add the post URL after publishing and tagging COPG Global and Zero Day Arena.
+- [LinkedIn post](https://www.linkedin.com/posts/niranjan-v-b52532396_openinnovation-edtech-hackathon-ugcPost-7536368507811397632-gRzq/)
 
 [Download the strict submission ZIP](https://raw.githubusercontent.com/Akashkatageri/ClassPulse/main/submission/ClassPulse-Strict-Submission.zip)
 
